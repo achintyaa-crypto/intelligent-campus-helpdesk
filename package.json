@@ -1,0 +1,27 @@
+{
+  "name": "campus-helpdesk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Campus helpdesk and support ticket management system with RBAC, AI triage and SLA tracking",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "build": "npm run build --prefix client",
+    "start": "npm run start --prefix server",
+    "test": "npm run test --prefix server"
+  },
+  "keywords": [
+    "helpdesk",
+    "ticketing",
+    "express",
+    "mongodb",
+    "react",
+    "sla"
+  ],
+  "author": "Achintya Anand",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

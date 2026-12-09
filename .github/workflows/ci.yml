@@ -1,0 +1,49 @@
+name: Campus Helpdesk CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-and-test:
+    name: Build & Test Full Stack
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x]
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+
+      - name: Install Root & Workspace Dependencies
+        run: |
+          npm install
+          npm install --prefix server
+          npm install --prefix client
+
+      - name: Build Frontend Web Application (Vite Production Bundle)
+        run: npm run build --prefix client
+
+      - name: Verify Backend JavaScript Syntax
+        run: |
+          node --check server/src/server.js
+          node --check server/src/app.js
+
+      - name: Run Automated Test Suite
+        env:
+          NODE_ENV: test
+          PORT: 5001
+          JWT_SECRET: ci_pipeline_jwt_secret_key_minimum_32_characters_long_for_testing
+          CLIENT_URL: http://localhost:5173
+          MONGODB_URI: mongodb://localhost:27017/test_campus_helpdesk
+        run: npm run test --prefix server

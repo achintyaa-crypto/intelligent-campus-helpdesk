@@ -1,0 +1,42 @@
+{
+  "name": "smart-support-ticket-system-server",
+  "version": "1.0.0",
+  "description": "Backend API for Smart Support Ticket System with RBAC, AI Classification, SLA tracking, and Notifications",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "keywords": [
+    "helpdesk",
+    "ticket-system",
+    "express",
+    "mongodb",
+    "sla",
+    "rbac"
+  ],
+  "author": "Achintya Anand",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.7.9",
+    "bcryptjs": "^3.0.2",
+    "cloudinary": "^2.10.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.6.2",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1",
+    "node-cron": "^3.0.3",
+    "nodemailer": "^6.10.0"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^11.2.0",
+    "nodemon": "^3.1.9"
+  }
+}
